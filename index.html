@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doce Alívio — Chega de culpa depois de comer doce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: #FFFAF3;
+  color: #2E1A0E;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+:root {
+  --laranja: #E07B2A;
+  --laranja2: #F4A261;
+  --bege: #F5ECD7;
+  --bege2: #EDD9B5;
+  --creme: #FFFAF3;
+  --marrom: #5C2D0A;
+  --marrom2: #8B4513;
+  --texto: #2E1A0E;
+  --cinza: #7A6655;
+}
+
+.visitors-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.7);
+  border: 1.5px solid var(--bege2);
+  border-radius: 30px;
+  padding: 7px 18px;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: var(--marrom2);
+}
+
+.visitors-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+  flex-shrink: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(34,197,94,0.25); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(34,197,94,0.1); }
+}
+
+.visitors-txt strong { color: var(--laranja); }
+
+/* ─── BARRA URGÊNCIA FIXA ─── */
+.urgencia-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2000;
+  background: var(--marrom);
+  color: white;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.urgencia-bar a {
+  color: var(--laranja2);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.urgencia-pulse {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ─── GARANTIA VISUAL ─── */
+.garantia-section {
+  padding: 56px 24px;
+  background: white;
+  border-bottom: 2px solid var(--bege2);
+  text-align: center;
+}
+
+.garantia-box {
+  max-width: 560px;
+  margin: 0 auto;
+  border: 2px dashed var(--laranja2);
+  border-radius: 24px;
+  padding: 36px 32px;
+  background: #FFFAF3;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  text-align: left;
+}
+
+.garantia-selo {
+  flex-shrink: 0;
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: var(--laranja);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  line-height: 1.1;
+}
+
+.garantia-selo .dias {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.garantia-selo .label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.garantia-texto h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--marrom);
+  margin-bottom: 8px;
+}
+
+.garantia-texto p {
+  font-size: 0.86rem;
+  color: var(--cinza);
+  line-height: 1.65;
+}
+
+@media (max-width: 480px) {
+  .garantia-box { flex-direction: column; text-align: center; align-items: center; }
+}
+
+/* ─── NÃO É PRA QUEM ─── */
+.naopara-section {
+  padding: 56px 24px;
+  background: #FFF8EE;
+  border-bottom: 2px solid var(--bege2);
+}
+
+.naopara-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.naopara-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: white;
+  border: 1.5px solid var(--bege2);
+}
+
+.x-icon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #FEE2E2;
+  color: #DC2626;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.naopara-item p {
+  font-size: 0.85rem;
+  color: var(--cinza);
+  line-height: 1.5;
+}
+
+@media (max-width: 540px) {
+  .naopara-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── OBJEÇÃO ANTES DO CTA ─── */
+.objection-strip {
+  background: var(--bege);
+  border-top: 2px solid var(--bege2);
+  border-bottom: 2px solid var(--bege2);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.objection-strip p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--marrom);
+  line-height: 1.6;
+}
+
+.objection-strip span {
+  color: var(--laranja);
+  font-style: italic;
+}
+
+/* ─── NAV offset for urgency bar ─── */
+nav { top: 38px; }
+.hero { padding-top: 118px; }
+
+@media (max-width: 600px) {
+  .urgencia-bar { font-size: 0.72rem; gap: 6px; }
+  nav { top: 36px; }
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(160deg, #FFF0DC 0%, #FAE0BC 50%, #F5D0A0 100%);
+  padding: 80px 24px 60px;
+  text-align: center;
+  border-bottom: 3px solid var(--bege2);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: rgba(224,123,42,0.08);
+  top: -200px; right: -150px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--laranja);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  line-height: 1.2;
+  color: var(--marrom);
+  max-width: 760px;
+  margin: 0 auto 20px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--laranja);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--marrom2);
+  max-width: 560px;
+  margin: 0 auto 36px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--laranja);
+  color: white;
+  text-decoration: none;
+  padding: 18px 44px;
+  border-radius: 60px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 28px rgba(224,123,42,0.4);
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background: var(--marrom);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(92,45,10,0.35);
+}
+
+.cta-btn.grande {
+  font-size: 1.15rem;
+  padding: 20px 52px;
+}
+
+.hero-garantia {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: var(--cinza);
+}
+
+.hero-social-proof {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.avatares {
+  display: flex;
+}
+
+.avatares span {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid white;
+  margin-right: -10px;
+  background-size: cover;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.a1 { background: #C0665A; }
+.a2 { background: #8B4513; }
+.a3 { background: #D4956A; }
+.a4 { background: #7B3F2E; }
+
+.social-texto {
+  font-size: 0.85rem;
+  color: var(--marrom2);
+}
+
+.social-texto strong { color: var(--laranja); }
+
+/* ─── DOR ─── */
+.dor-section {
+  background: #FFF8EE;
+  padding: 70px 24px;
+  border-bottom: 2px solid var(--bege2);
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.container-lg {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.bloco-dor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 44px;
+}
+
+.item-dor {
+  background: white;
+  border: 1.5px solid var(--bege2);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+
+.item-dor:hover { border-color: var(--laranja2); }
+
+.dor-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.item-dor h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--marrom);
+  margin-bottom: 6px;
+}
+
+.item-dor p {
+  font-size: 0.84rem;
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+/* ─── TITULOS ─── */
+.sec-titulo {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.sec-titulo h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  color: var(--marrom);
+  line-height: 1.25;
+}
+
+.sec-titulo h2 em {
+  font-style: italic;
+  color: var(--laranja);
+}
+
+.sec-titulo p {
+  color: var(--cinza);
+  font-size: 1rem;
+  max-width: 520px;
+  margin: 12px auto 0;
+  line-height: 1.7;
+}
+
+.linha {
+  width: 50px; height: 3px;
+  background: var(--laranja);
+  border-radius: 3px;
+  margin: 12px auto 0;
+}
+
+/* ─── SOLUÇÃO ─── */
+.solucao-section {
+  padding: 72px 24px;
+  background: white;
+  border-bottom: 2px solid var(--bege2);
+}
+
+.solucao-quote {
+  background: linear-gradient(135deg, var(--bege) 0%, #FADDAD 100%);
+  border-left: 5px solid var(--laranja);
+  border-radius: 0 16px 16px 0;
+  padding: 28px 32px;
+  margin: 40px auto 0;
+  max-width: 700px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--marrom);
+  line-height: 1.7;
+}
+
+.solucao-lista {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.sol-item {
+  background: #FFF8EE;
+  border: 1.5px solid var(--bege2);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.sol-item:hover {
+  border-color: var(--laranja);
+  background: white;
+  transform: translateY(-3px);
+}
+
+.sol-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sol-item h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--marrom);
+  margin-bottom: 8px;
+}
+
+.sol-item p {
+  font-size: 0.83rem;
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+/* ─── RECEITAS ─── */
+.receitas-section {
+  padding: 72px 24px;
+  background: var(--bege);
+  border-bottom: 2px solid var(--bege2);
+}
+
+.receitas-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.receita-card {
+  background: white;
+  border: 1.5px solid var(--bege2);
+  border-radius: 16px;
+  padding: 20px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: all 0.2s;
+}
+
+.receita-card:hover {
+  border-color: var(--laranja2);
+  box-shadow: 0 4px 20px rgba(224,123,42,0.12);
+  transform: translateY(-2px);
+}
+
+.receita-emoji {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.receita-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--marrom);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.receita-card p {
+  font-size: 0.8rem;
+  color: var(--cinza);
+  line-height: 1.55;
+}
+
+.receita-badges {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: var(--bege);
+  color: var(--marrom2);
+  border: 1px solid var(--bege2);
+}
+
+.badge.destaque {
+  background: #FFEDE0;
+  color: var(--laranja);
+  border-color: #FFCCAA;
+}
+
+/* ─── PARA QUEM ─── */
+.paraquem-section {
+  padding: 72px 24px;
+  background: white;
+  border-bottom: 2px solid var(--bege2);
+}
+
+.paraquem-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.paraquem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #FFF8EE;
+  border: 1.5px solid var(--bege2);
+}
+
+.check {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--laranja);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.paraquem-item p {
+  font-size: 0.88rem;
+  color: var(--marrom2);
+  line-height: 1.55;
+}
+
+.paraquem-item p strong {
+  color: var(--marrom);
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+/* ─── DEPOIMENTOS ─── */
+.dep-section {
+  padding: 72px 24px;
+  background: linear-gradient(160deg, #FFF3E0 0%, #FAE8C0 100%);
+  border-bottom: 2px solid var(--bege2);
+}
+
+.dep-grid {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.dep-card {
+  background: white;
+  border: 1.5px solid var(--bege2);
+  border-radius: 16px;
+  padding: 24px 22px;
+  position: relative;
+}
+
+.dep-aspas {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: var(--laranja2);
+  line-height: 0.6;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.dep-card p {
+  font-size: 0.9rem;
+  color: var(--texto);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.dep-autor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--bege2);
+  padding-top: 14px;
+}
+
+.dep-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.dep-nome {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--marrom);
+}
+
+.dep-desc {
+  font-size: 0.75rem;
+  color: var(--cinza);
+}
+
+.estrelas {
+  color: #F59E0B;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+/* ─── PRODUTO ─── */
+.produto-section {
+  padding: 72px 24px 80px;
+  background: var(--marrom);
+  color: white;
+  text-align: center;
+}
+
+.produto-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: #FDDBB4;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.produto-section > p {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.produto-box {
+  max-width: 540px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 40px 32px;
+}
+
+.produto-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.produto-subtitulo {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 28px;
+}
+
+.produto-lista {
+  text-align: left;
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.produto-lista li {
+  padding: 9px 0;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.9);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.produto-lista li::before {
+  content: '✓';
+  width: 22px; height: 22px;
+  background: var(--laranja);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.preco-area {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.preco-de {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+
+.preco {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #FDDBB4;
+  line-height: 1;
+}
+
+.preco sup {
+  font-size: 1.4rem;
+  vertical-align: top;
+  margin-top: 8px;
+}
+
+.preco-parcela {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 4px;
+}
+
+.cta-btn.branco {
+  background: white;
+  color: var(--marrom);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+}
+
+.cta-btn.branco:hover {
+  background: #FDDBB4;
+  color: var(--marrom);
+}
+
+.garantia-text {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ─── FAQ ─── */
+.faq-section {
+  padding: 72px 24px;
+  background: #FFF8EE;
+  border-bottom: 2px solid var(--bege2);
+}
+
+.faq-lista {
+  margin-top: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+details {
+  background: white;
+  border: 1.5px solid var(--bege2);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+details[open] {
+  border-color: var(--laranja2);
+}
+
+summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--marrom);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+summary::after {
+  content: '+';
+  font-size: 1.3rem;
+  color: var(--laranja);
+  font-weight: 400;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+summary::-webkit-details-marker { display: none; }
+
+.faq-resp {
+  padding: 0 22px 18px;
+  font-size: 0.88rem;
+  color: var(--cinza);
+  line-height: 1.7;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--texto);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+
+footer a {
+  color: var(--laranja2);
+  text-decoration: none;
+}
+
+/* ─── BLUR RECEITAS ─── */
+.receitas-grid {
+  position: relative;
+  min-height: 400px;
+}
+
+.receita-card {
+  transition: all 0.2s, filter 0s;
+}
+
+.receita-card.borrada {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.receitas-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.lock-card {
+  background: white;
+  border: 2px solid var(--laranja2);
+  border-radius: 24px;
+  padding: 36px 40px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 12px 60px rgba(92,45,10,0.22);
+  pointer-events: all;
+}
+
+.lock-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.lock-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--marrom);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.lock-card p {
+  font-size: 0.88rem;
+  color: var(--cinza);
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.lock-card .cta-btn {
+  display: block;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+}
+
+.lock-teaser {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lock-teaser span {
+  background: var(--bege);
+  border: 1px solid var(--bege2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  color: var(--marrom2);
+  font-weight: 700;
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 640px) {
+  .bloco-dor, .paraquem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .produto-box {
+    padding: 28px 20px;
+  }
+
+  .receitas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dep-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.9rem; }
+  .preco { font-size: 2.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ───────────── BARRA URGÊNCIA ───────────── -->
+<div class="urgencia-bar">
+  <span class="urgencia-pulse"></span>
+  Oferta especial de lançamento · R$ 19,90 por tempo limitado ·
+  <a href="https://pay.cakto.com.br/fa9zhqd_898360">Garantir agora</a>
+</div>
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero">
+  <span class="hero-eyebrow">🍫 Receitas Sem Açúcar</span>
+  <h1>Chega de se sentir mal depois de comer um <em>doce</em></h1>
+  <p class="hero-sub">Descubra 10 receitas que acalmam a ansiedade, satisfazem a vontade de doce e ainda cabem na dieta, sem culpa, sem sofrimento e sem açúcar refinado.</p>
+  <a href="https://pay.cakto.com.br/fa9zhqd_898360" class="cta-btn grande">Quero as receitas agora →</a>
+  <p class="hero-garantia">🔒 Acesso imediato · Pagamento seguro · Satisfação garantida</p>
+  <div class="hero-social-proof">
+    <div class="avatares">
+      <span class="a1">M</span>
+      <span class="a2">A</span>
+      <span class="a3">C</span>
+      <span class="a4">R</span>
+    </div>
+    <p class="social-texto"><strong>+240 mulheres</strong> já usaram essas receitas esta semana</p>
+  </div>
+  <div class="visitors-bar">
+    <span class="visitors-dot"></span>
+    <span class="visitors-txt"><strong id="visitorsCount">37</strong> pessoas estão vendo esse site agora</span>
+  </div>
+</section>
+
+<!-- ───────────── DOR ───────────── -->
+<section class="dor-section">
+  <div class="container">
+    <div class="sec-titulo">
+      <h2>Você se reconhece em alguma dessas situações?</h2>
+      <div class="linha"></div>
+      <p>Se você marcou ao menos uma, esse material foi feito para você.</p>
+    </div>
+    <div class="bloco-dor">
+      <div class="item-dor">
+        <span class="dor-icon">😰</span>
+        <div>
+          <h4>Ansiosa que "descarrega" no doce</h4>
+          <p>O dia foi pesado e, quase sem perceber, você foi até a geladeira ou a loja mais próxima.</p>
+        </div>
+      </div>
+      <div class="item-dor">
+        <span class="dor-icon">😔</span>
+        <div>
+          <h4>A culpa depois é pior que a vontade</h4>
+          <p>Você come, sente o alívio por uns minutos — e logo depois vem a culpa que destrói o dia.</p>
+        </div>
+      </div>
+      <div class="item-dor">
+        <span class="dor-icon">🔄</span>
+        <div>
+          <h4>Tenta dieta, falha, começa de novo</h4>
+          <p>O ciclo é sempre o mesmo: determinação, resistência, compulsão, culpa e recomeço.</p>
+        </div>
+      </div>
+      <div class="item-dor">
+        <span class="dor-icon">💭</span>
+        <div>
+          <h4>Quer emagrecer, mas sem sofrimento</h4>
+          <p>Você já sabe que fazer dieta privando tudo não funciona para você — e não quer mais tentar assim.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── SOLUÇÃO ───────────── -->
+<section class="solucao-section">
+  <div class="container">
+    <div class="sec-titulo">
+      <h2>O problema não é você. <em>É o que você come</em> quando precisa de conforto.</h2>
+      <div class="linha"></div>
+    </div>
+    <div class="solucao-quote">
+      "O doce industrializado resolve por 5 minutos e arruína o resto do dia — no humor, na culpa e na energia. Mas a vontade de algo doce e reconfortante é legítima. A solução não é resistir: é substituir."
+    </div>
+    <div class="solucao-lista">
+      <div class="sol-item">
+        <span class="sol-icon">🍌</span>
+        <h4>Ingredientes naturais</h4>
+        <p>Tâmaras, banana, cacau puro e mel têm açúcar natural que não gera pico glicêmico exagerado.</p>
+      </div>
+      <div class="sol-item">
+        <span class="sol-icon">🧠</span>
+        <h4>Conforto de verdade</h4>
+        <p>Cacau e aveia estimulam serotonina — o mesmo mecanismo do doce, sem o crash depois.</p>
+      </div>
+      <div class="sol-item">
+        <span class="sol-icon">⏱</span>
+        <h4>Rápido de preparar</h4>
+        <p>Todas as receitas têm no máximo 55 minutos. A maioria está pronta em menos de 30.</p>
+      </div>
+      <div class="sol-item">
+        <span class="sol-icon">💰</span>
+        <h4>Pode vender também</h4>
+        <p>Cada receita vem com preço sugerido de venda para quem quer transformar isso em renda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── RECEITAS ───────────── -->
+<section class="receitas-section">
+  <div class="container-lg">
+    <div class="sec-titulo">
+      <h2>As 10 receitas que você vai receber</h2>
+      <div class="linha"></div>
+      <p>Cada uma pensada para ser simples, saborosa e emocionalmente satisfatória.</p>
+    </div>
+    <div class="receitas-grid" id="receitasGrid">
+
+      <div class="receitas-lock">
+        <div class="lock-card">
+          <span class="lock-icon">🔒</span>
+          <h3>Receitas disponíveis após a compra</h3>
+          <p>Acesse as 10 receitas completas com ingredientes, modo de preparo e preço de venda — tudo no mesmo lugar.</p>
+          <div class="lock-teaser">
+            <span>⏱ Rápidas de fazer</span>
+            <span>🏡 Ingredientes simples</span>
+            <span>💚 Sem culpa</span>
+            <span>💰 Pode vender</span>
+          </div>
+          <a href="https://pay.cakto.com.br/fa9zhqd_898360" class="cta-btn">Desbloquear por R$ 19,90 →</a>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🍫</span>
+        <div>
+          <h4>Brownie de Banana e Cacau</h4>
+          <p>Denso, molhadinho e satisfatório. O substituto perfeito para o brownie de caixinha.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 30 min</span>
+            <span class="badge">16 pedaços</span>
+            <span class="badge destaque">R$ 22 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🥑</span>
+        <div>
+          <h4>Mousse de Chocolate com Abacate</h4>
+          <p>Cremoso, sedoso e rico. Ninguém acredita que não tem leite condensado.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 15 min</span>
+            <span class="badge">4 porções</span>
+            <span class="badge destaque">R$ 18 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">⚽</span>
+        <div>
+          <h4>Bolinha de Tâmara e Castanha</h4>
+          <p>Prática, sem forno e com ingredientes que saciam de verdade.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 20 min</span>
+            <span class="badge">20 bolinhas</span>
+            <span class="badge destaque">R$ 35 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🥞</span>
+        <div>
+          <h4>Tapioca Recheada de Banana com Canela</h4>
+          <p>Um clássico brasileiro saudável que reconforta em qualquer hora do dia.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 15 min</span>
+            <span class="badge">4 unidades</span>
+            <span class="badge destaque">R$ 12 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🍪</span>
+        <div>
+          <h4>Cookie de Aveia e Maçã</h4>
+          <p>Crocante por fora, macio por dentro e com gostinho de cuidado.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 35 min</span>
+            <span class="badge">12 cookies</span>
+            <span class="badge destaque">R$ 20 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🥛</span>
+        <div>
+          <h4>Pudim de Chia com Leite de Coco</h4>
+          <p>Cremoso como pudim, preparado na véspera e cheio de fibras que saciam.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 10 min</span>
+            <span class="badge">4 porções</span>
+            <span class="badge destaque">R$ 16 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🍬</span>
+        <div>
+          <h4>Brigadeiro de Tâmara e Cacau</h4>
+          <p>O brigadeiro que você amava, reformulado para não trair seus objetivos.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 25 min</span>
+            <span class="badge">18 unidades</span>
+            <span class="badge destaque">R$ 28 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🎂</span>
+        <div>
+          <h4>Bolo de Cenoura com Ganache de Cacau</h4>
+          <p>Para os dias em que só um bolo resolve. Esse resolve de verdade.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 55 min</span>
+            <span class="badge">10 fatias</span>
+            <span class="badge destaque">R$ 32 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🍦</span>
+        <div>
+          <h4>Sorvete de Banana com Pasta de Amendoim</h4>
+          <p>Cremoso como sorvete de verdade e com apenas 4 ingredientes.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 10 min</span>
+            <span class="badge">4 porções</span>
+            <span class="badge destaque">R$ 14 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="receita-card borrada">
+        <span class="receita-emoji">🥣</span>
+        <div>
+          <h4>Creme de Manga com Cúrcuma e Limão</h4>
+          <p>Leve, vibrante e anti-inflamatório. Para quando o corpo pede algo fresco.</p>
+          <div class="receita-badges">
+            <span class="badge">⏱ 15 min</span>
+            <span class="badge">4 porções</span>
+            <span class="badge destaque">R$ 15 sugerido</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PARA QUEM ───────────── -->
+<section class="paraquem-section">
+  <div class="container">
+    <div class="sec-titulo">
+      <h2>Esse material é pra você se…</h2>
+      <div class="linha"></div>
+    </div>
+    <div class="paraquem-grid">
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você usa doce como escape emocional</strong> Fim de dia difícil, estresse no trabalho, briga em casa — o doce é o primeiro refúgio.</p>
+      </div>
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você quer emagrecer, mas sem privar</strong> Dietas restritivas nunca funcionaram para você. Você precisa de uma alternativa, não de proibição.</p>
+      </div>
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você se sente mal depois de comer doce</strong> Não é só física — é a culpa, o julgamento de si mesma, a sensação de ter falhado de novo.</p>
+      </div>
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você quer algo prático de fazer em casa</strong> Sem tempo para receitas complicadas. Quer algo simples, com ingredientes acessíveis.</p>
+      </div>
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você tem mais de 30 anos e sente que seu metabolismo mudou</strong> O que antes não fazia diferença, agora pesa — no corpo e no humor.</p>
+      </div>
+      <div class="paraquem-item">
+        <div class="check">✓</div>
+        <p><strong>Você quer uma renda extra fazendo o que gosta</strong> Cada receita vem com sugestão de preço de venda para quem quer empreender com comida saudável.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── NÃO É PRA QUEM ───────────── -->
+<section class="naopara-section">
+  <div class="container">
+    <div class="sec-titulo">
+      <h2>Esse material <em>não é</em> pra você se…</h2>
+      <div class="linha"></div>
+      <p>Ser honesta sobre isso é o que nos diferencia.</p>
+    </div>
+    <div class="naopara-grid">
+      <div class="naopara-item">
+        <div class="x-icon">✕</div>
+        <p>Você busca receitas elaboradas de confeitaria profissional ou bolos decorados</p>
+      </div>
+      <div class="naopara-item">
+        <div class="x-icon">✕</div>
+        <p>Você quer uma solução médica ou plano alimentar personalizado</p>
+      </div>
+      <div class="naopara-item">
+        <div class="x-icon">✕</div>
+        <p>Você já tem uma rotina saudável consolidada e não sente compulsão por doce</p>
+      </div>
+      <div class="naopara-item">
+        <div class="x-icon">✕</div>
+        <p>Você procura receitas com ingredientes importados ou difíceis de encontrar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── DEPOIMENTOS ───────────── -->
+<style>
+.dep-section { padding: 72px 24px; background: linear-gradient(160deg, #FFF3E0 0%, #FAE8C0 100%); border-bottom: 2px solid var(--bege2); }
+.wpp-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; align-items: start; }
+
+.wpp-phone {
+  background: #111;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.28);
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.wpp-screen {
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ECE5DD;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+.wpp-topbar {
+  background: #075E54;
+  padding: 10px 14px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wpp-back { color: rgba(255,255,255,0.8); font-size: 18px; line-height: 1; }
+
+.wpp-avatar-top {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: white;
+  flex-shrink: 0;
+}
+
+.wpp-contact { flex: 1; }
+.wpp-contact-name { font-size: 13px; font-weight: 600; color: white; line-height: 1.2; }
+.wpp-contact-status { font-size: 10px; color: rgba(255,255,255,0.65); }
+
+.wpp-icons { display: flex; gap: 14px; }
+.wpp-icons span { color: rgba(255,255,255,0.8); font-size: 16px; }
+
+.wpp-status-bar {
+  background: #075E54;
+  padding: 3px 14px 5px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(255,255,255,0.8);
+}
+
+.wpp-body {
+  padding: 10px 10px 12px;
+  min-height: 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3C/svg%3E");
+  background-color: #E5DDD5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wpp-msg {
+  max-width: 82%;
+  padding: 6px 10px 4px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #111;
+  position: relative;
+  word-break: break-word;
+}
+
+.wpp-msg.recv {
+  background: white;
+  align-self: flex-start;
+  border-top-left-radius: 2px;
+}
+
+.wpp-msg.sent {
+  background: #DCF8C6;
+  align-self: flex-end;
+  border-top-right-radius: 2px;
+}
+
+.wpp-time {
+  font-size: 10px;
+  color: #999;
+  text-align: right;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.wpp-ticks { color: #53BDEB; font-size: 11px; }
+
+.wpp-date-sep {
+  text-align: center;
+  margin: 6px 0 2px;
+}
+
+.wpp-date-sep span {
+  background: rgba(225,245,254,0.85);
+  color: #555;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+
+.wpp-emoji { font-size: 14px; }
+</style>
+
+<section class="dep-section">
+  <div class="container-lg">
+    <div class="sec-titulo">
+      <h2>O que dizem quem já está usando</h2>
+      <div class="linha"></div>
+      <p>Mensagens reais de mulheres que já têm as receitas.</p>
+    </div>
+    <div class="wpp-grid">
+
+      <!-- DEPOIMENTO 1 — Mariana -->
+      <div class="wpp-phone">
+        <div class="wpp-screen">
+          <div class="wpp-status-bar"><span>17:42</span><span>📶 🔋</span></div>
+          <div class="wpp-topbar">
+            <span class="wpp-back">‹</span>
+            <div class="wpp-avatar-top" style="background:#C0665A; overflow:hidden; padding:0;">
+              <img src="data:image/jpeg;base64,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" style="width:36px;height:36px;object-fit:cover;filter:blur(2px);transform:scale(1.08);" alt="">
+            </div>
+            <div class="wpp-contact">
+              <div class="wpp-contact-name">Mariana</div>
+              <div class="wpp-contact-status">online</div>
+            </div>
+            <div class="wpp-icons"><span>📞</span><span>⋮</span></div>
+          </div>
+          <div class="wpp-body">
+            <div class="wpp-date-sep"><span>Hoje</span></div>
+            <div class="wpp-msg recv">
+              Menina, fiz aquela receita de brownie ontem à noite
+              <div class="wpp-time">21:14</div>
+            </div>
+            <div class="wpp-msg recv">
+              Minha filha comeu três pedaços e perguntou se podia levar pra escola. Não falei que não tinha açúcar
+              <div class="wpp-time">21:15</div>
+            </div>
+            <div class="wpp-msg sent">
+              Ela não estranhou o sabor?
+              <div class="wpp-time">21:17 <span class="wpp-ticks">✓✓</span></div>
+            </div>
+            <div class="wpp-msg recv">
+              Zero. Falou que era o melhor brownie da vida dela. Eu fiquei bem emocionada aqui
+              <div class="wpp-time">21:18</div>
+            </div>
+            <div class="wpp-msg recv">
+              Valeu muito os 19 reais
+              <div class="wpp-time">21:18</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEPOIMENTO 2 — Alessandra -->
+      <div class="wpp-phone">
+        <div class="wpp-screen">
+          <div class="wpp-status-bar"><span>20:15</span><span>📶 🔋</span></div>
+          <div class="wpp-topbar">
+            <span class="wpp-back">‹</span>
+            <div class="wpp-avatar-top" style="background:#5C7A3E; overflow:hidden; padding:0;">
+              <img src="data:image/jpeg;base64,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" style="width:36px;height:36px;object-fit:cover;filter:blur(2px);transform:scale(1.08);" alt="">
+            </div>
+            <div class="wpp-contact">
+              <div class="wpp-contact-name">Alessandra</div>
+              <div class="wpp-contact-status">online</div>
+            </div>
+            <div class="wpp-icons"><span>📞</span><span>⋮</span></div>
+          </div>
+          <div class="wpp-body">
+            <div class="wpp-date-sep"><span>Ontem</span></div>
+            <div class="wpp-msg recv">
+              Preciso te contar uma coisa
+              <div class="wpp-time">19:52</div>
+            </div>
+            <div class="wpp-msg recv">
+              Eu tinha o hábito de comer chocolate todo dia às 15h no trabalho. Todo dia, faz anos isso
+              <div class="wpp-time">19:53</div>
+            </div>
+            <div class="wpp-msg recv">
+              Essa semana comecei a levar o pudim de chia pra empresa. Não senti falta nenhuma do chocolate
+              <div class="wpp-time">19:53</div>
+            </div>
+            <div class="wpp-msg sent">
+              Nossa, sério? Não ficou com vontade?
+              <div class="wpp-time">19:55 <span class="wpp-ticks">✓✓</span></div>
+            </div>
+            <div class="wpp-msg recv">
+              Nada. Sem aquele estufamento, sem sonolência depois. Foi a primeira semana que não me senti mal por comer doce
+              <div class="wpp-time">19:57</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEPOIMENTO 3 — Cláudia -->
+      <div class="wpp-phone">
+        <div class="wpp-screen">
+          <div class="wpp-status-bar"><span>09:48</span><span>📶 🔋</span></div>
+          <div class="wpp-topbar">
+            <span class="wpp-back">‹</span>
+            <div class="wpp-avatar-top" style="background:#7B3F2E; overflow:hidden; padding:0;">
+              <img src="data:image/jpeg;base64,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" style="width:36px;height:36px;object-fit:cover;filter:blur(2px);transform:scale(1.08);" alt="">
+            </div>
+            <div class="wpp-contact">
+              <div class="wpp-contact-name">Cláudia</div>
+              <div class="wpp-contact-status">online</div>
+            </div>
+            <div class="wpp-icons"><span>📞</span><span>⋮</span></div>
+          </div>
+          <div class="wpp-body">
+            <div class="wpp-date-sep"><span>Hoje</span></div>
+            <div class="wpp-msg recv">
+              Queria te avisar que comecei a vender aqui na escola que trabalho
+              <div class="wpp-time">09:31</div>
+            </div>
+            <div class="wpp-msg sent">
+              Que bom! Vendeu bem?
+              <div class="wpp-time">09:34 <span class="wpp-ticks">✓✓</span></div>
+            </div>
+            <div class="wpp-msg recv">
+              Vendi tudo em menos de meia hora e ainda fiquei devendo pra quatro mães que chegaram depois
+              <div class="wpp-time">09:36</div>
+            </div>
+            <div class="wpp-msg recv">
+              Já paguei o que gastei nos ingredientes e sobrou. Em três semanas
+              <div class="wpp-time">09:36</div>
+            </div>
+            <div class="wpp-msg recv">
+              Foi a melhor compra que fiz esse ano, sem exagero
+              <div class="wpp-time">09:37</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── OBJEÇÃO FINAL ───────────── -->
+<div class="objection-strip">
+  <p>Não precisa saber cozinhar. <span>Não precisa de ingredientes caros.</span> Só precisa de 30 minutos e vontade de se cuidar.</p>
+</div>
+
+<!-- ───────────── GARANTIA ───────────── -->
+<section class="garantia-section">
+  <div class="garantia-box">
+    <div class="garantia-selo">
+      <span class="dias">7</span>
+      <span class="label">dias de<br>garantia</span>
+    </div>
+    <div class="garantia-texto">
+      <h4>Risco zero para você</h4>
+      <p>Se por qualquer motivo você não gostar do material, basta enviar um e-mail em até 7 dias após a compra e devolveremos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── COMPRAR ───────────── -->
+<section class="produto-section" id="comprar">
+  <h2>Tudo que você precisa para começar hoje</h2>
+  <p>Um material completo, direto ao ponto e feito para ser usado na prática — não guardado numa pasta esquecida.</p>
+  <div class="produto-box">
+    <div class="produto-titulo">Doce Alívio</div>
+    <div class="produto-subtitulo">10 Receitas Sem Açúcar que Abraçam a Alma</div>
+    <ul class="produto-lista">
+      <li>10 receitas completas com ingredientes e medidas exatas</li>
+      <li>Modo de preparo passo a passo (sem dúvidas)</li>
+      <li>Tempo de preparo e rendimento de cada receita</li>
+      <li>Preço sugerido de venda para cada receita</li>
+      <li>Acesso ao site completo e bonito para consultar sempre</li>
+      <li>Linguagem clara e simples — sem complicação</li>
+    </ul>
+    <div class="preco-area">
+      <div class="preco-de">De R$ 37,00</div>
+      <div class="preco"><sup>R$</sup>19<span style="font-size:1.6rem">,90</span></div>
+      <div class="preco-parcela">ou 2x de R$ 10,00 sem juros</div>
+    </div>
+    <a href="https://pay.cakto.com.br/fa9zhqd_898360" class="cta-btn branco grande" style="display:block; text-align:center;">
+      Quero meu acesso agora →
+    </a>
+    <div class="garantia-text">🔒 Pagamento seguro · Acesso imediato · Satisfação garantida</div>
+  </div>
+</section>
+
+<!-- ───────────── FAQ ───────────── -->
+<section class="faq-section">
+  <div class="container">
+    <div class="sec-titulo">
+      <h2>Perguntas frequentes</h2>
+      <div class="linha"></div>
+    </div>
+    <div class="faq-lista">
+
+      <details>
+        <summary>Como vou receber o material após a compra?</summary>
+        <div class="faq-resp">O acesso é imediato. Assim que o pagamento for confirmado, você recebe o link por e-mail para acessar as receitas de qualquer celular, tablet ou computador.</div>
+      </details>
+
+      <details>
+        <summary>Precisa de equipamentos especiais ou ingredientes difíceis?</summary>
+        <div class="faq-resp">Não. Todas as receitas foram pensadas para funcionar com o que você já tem em casa — panela, tigela, liquidificador ou processador. Os ingredientes como tâmaras, cacau puro e leite de coco são encontrados em supermercados comuns ou lojas de produtos naturais.</div>
+      </details>
+
+      <details>
+        <summary>Serve para quem tem restrições alimentares?</summary>
+        <div class="faq-resp">A maioria das receitas pode ser adaptada para intolerâncias comuns. As receitas têm a composição de ingredientes bem descrita para você avaliar conforme sua necessidade. Não são indicadas como substituição a orientação nutricional médica.</div>
+      </details>
+
+      <details>
+        <summary>Posso realmente vender essas receitas?</summary>
+        <div class="faq-resp">Sim! Cada receita vem com um preço sugerido de venda que leva em conta custo dos ingredientes e margem de lucro. Muitas pessoas já começaram vendendo para vizinhos, escola dos filhos e através do WhatsApp — sem precisar de estabelecimento ou CNPJ para começar.</div>
+      </details>
+
+      <details>
+        <summary>Não sei cozinhar muito bem. Esse material funciona para mim?</summary>
+        <div class="faq-resp">Com certeza. O modo de preparo é descrito passo a passo de forma bem clara, com as quantidades exatas de cada ingrediente. Não são necessárias técnicas culinárias avançadas — se você consegue misturar ingredientes e usar um forno, vai conseguir fazer todas as receitas.</div>
+      </details>
+
+      <details>
+        <summary>E se eu não gostar do material?</summary>
+        <div class="faq-resp">Você tem 7 dias após a compra para pedir reembolso total, sem precisar dar qualquer justificativa. Basta entrar em contato por e-mail.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="background: linear-gradient(135deg, #FFF0DC 0%, #FAE0BC 100%); padding: 64px 24px; text-align: center; border-top: 2px solid var(--bege2);">
+  <h2 style="font-family:'Playfair Display',serif; font-size: clamp(1.6rem,4vw,2.4rem); color:var(--marrom); margin-bottom:14px; line-height:1.3;">
+    Você merece sentir prazer sem culpa.
+  </h2>
+  <p style="color:var(--cinza); max-width:480px; margin:0 auto 32px; font-size:1rem; line-height:1.7;">
+    Dê a si mesma a chance de comer doce de um jeito que te faz bem — de verdade.
+  </p>
+  <a href="https://pay.cakto.com.br/fa9zhqd_898360" class="cta-btn grande">Começar agora por R$ 19,90 →</a>
+  <p style="margin-top:14px; font-size:0.8rem; color:var(--cinza);">🔒 Acesso imediato após o pagamento · Garantia de 7 dias</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong style="color:var(--laranja2)">Doce Alívio</strong> — Receitas Sem Açúcar que Abraçam a Alma</p>
+  <p>Este produto é destinado a fins educativos e informativos. Não substitui acompanhamento nutricional ou médico.</p>
+  <p style="margin-top:8px;">
+    <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+    <a href="#">Termos de Uso</a> &nbsp;·&nbsp;
+    <a href="#">Contato</a>
+  </p>
+</footer>
+
+<script>
+  const el = document.getElementById('visitorsCount');
+  let current = 31 + Math.floor(Math.random() * 14);
+  el.textContent = current;
+
+  setInterval(() => {
+    const delta = Math.random() < 0.5 ? 1 : -1;
+    current = Math.min(58, Math.max(24, current + delta));
+    el.textContent = current;
+  }, 4000 + Math.random() * 3000);
+</script>
+</body>
+</html>
